@@ -1,0 +1,642 @@
+[
+  {
+    "page": 1,
+    "text": "EL RETO",
+    "x": 24,
+    "y": 38,
+    "width": 226.96,
+    "height": 11.01
+  },
+  {
+    "page": 1,
+    "text": "Una alerta necesita contexto",
+    "x": 24,
+    "y": 61.01,
+    "width": 226.96,
+    "height": 45.36
+  },
+  {
+    "page": 1,
+    "text": "Las dificultades para continuar los estudios pueden pasar inadvertidas cuando la información está dispersa y el seguimiento no tiene un responsable claro.",
+    "x": 24,
+    "y": 120.37,
+    "width": 226.96,
+    "height": 58.88
+  },
+  {
+    "page": 1,
+    "text": "Información fragmentada",
+    "x": 24,
+    "y": 199.25,
+    "width": 226.96,
+    "height": 15.36
+  },
+  {
+    "page": 1,
+    "text": "Los sistemas académicos y de aprendizaje guardan señales en distintos lugares.",
+    "x": 24,
+    "y": 218.61,
+    "width": 226.96,
+    "height": 28.67
+  },
+  {
+    "page": 1,
+    "text": "Señales difíciles de interpretar",
+    "x": 24,
+    "y": 261.28,
+    "width": 226.96,
+    "height": 15.36
+  },
+  {
+    "page": 1,
+    "text": "Una puntuación necesita evidencia y contexto para orientar la revisión del tutor.",
+    "x": 24,
+    "y": 280.64,
+    "width": 226.96,
+    "height": 28.67
+  },
+  {
+    "page": 1,
+    "text": "Capacidad de atención limitada",
+    "x": 24,
+    "y": 323.31,
+    "width": 226.96,
+    "height": 15.36
+  },
+  {
+    "page": 1,
+    "text": "Priorizar casos y conocer la carga de cada tutor ayuda a organizar el acompañamiento.",
+    "x": 24,
+    "y": 342.67,
+    "width": 226.96,
+    "height": 28.67
+  },
+  {
+    "page": 1,
+    "text": "Nuestra propuesta",
+    "x": 24,
+    "y": 400.34,
+    "width": 226.96,
+    "height": 12.8
+  },
+  {
+    "page": 1,
+    "text": "Reunir las señales, entender su aporte y organizar una respuesta humana.",
+    "x": 24,
+    "y": 420.14,
+    "width": 226.96,
+    "height": 60
+  },
+  {
+    "page": 1,
+    "text": "CONTINÚA / GESTIÓN DE PROYECTOS",
+    "x": 24,
+    "y": 559,
+    "width": 226.96,
+    "height": 9.47
+  },
+  {
+    "page": 1,
+    "text": "GRUPO 1 / UNI",
+    "x": 298.96,
+    "y": 38,
+    "width": 235.46,
+    "height": 11.01
+  },
+  {
+    "page": 1,
+    "text": "Equipo y alcance",
+    "x": 298.96,
+    "y": 61.01,
+    "width": 235.46,
+    "height": 22.68
+  },
+  {
+    "page": 1,
+    "text": "Facultad de Ingeniería Industrial y de SistemasEscuela de Ingeniería de Sistemas",
+    "x": 298.96,
+    "y": 97.69,
+    "width": 235.46,
+    "height": 26.88
+  },
+  {
+    "page": 1,
+    "text": "INTEGRANTES",
+    "x": 298.96,
+    "y": 141.57,
+    "width": 235.46,
+    "height": 10.88
+  },
+  {
+    "page": 1,
+    "text": "Miguel Anderson Inocente Caro",
+    "x": 298.96,
+    "y": 159.45,
+    "width": 235.46,
+    "height": 14
+  },
+  {
+    "page": 1,
+    "text": "Anthony Kevin Fernández Carbajal",
+    "x": 298.96,
+    "y": 178.45,
+    "width": 235.46,
+    "height": 14
+  },
+  {
+    "page": 1,
+    "text": "Yeison Stiven Urbano Chocce",
+    "x": 298.96,
+    "y": 197.45,
+    "width": 235.46,
+    "height": 14
+  },
+  {
+    "page": 1,
+    "text": "Richard Roy Condori Cutipa",
+    "x": 298.96,
+    "y": 216.45,
+    "width": 235.46,
+    "height": 14
+  },
+  {
+    "page": 1,
+    "text": "Curso: Gestión de ProyectosDocente: Canchano Caro, Javier Tolentino",
+    "x": 298.96,
+    "y": 244.45,
+    "width": 235.46,
+    "height": 26.88
+  },
+  {
+    "page": 1,
+    "text": "Prototipo funcional local",
+    "x": 298.96,
+    "y": 301.33,
+    "width": 235.46,
+    "height": 15.36
+  },
+  {
+    "page": 1,
+    "text": "Utiliza datos ficticios y una fórmula demostrativa sin entrenamiento. El modelo entrenado, los valores SHAP y las integraciones institucionales están pendientes.",
+    "x": 298.96,
+    "y": 323.69,
+    "width": 235.46,
+    "height": 39.6
+  },
+  {
+    "page": 1,
+    "text": "BASE DEL PROYECTO",
+    "x": 298.96,
+    "y": 379.29,
+    "width": 235.46,
+    "height": 10.62
+  },
+  {
+    "page": 1,
+    "text": "Artículo: Sistema de alerta temprana con inteligencia artificial explicable para la retención universitaria en el Perú.Capturas: demostración local de Continúa.",
+    "x": 298.96,
+    "y": 395.91,
+    "width": 235.46,
+    "height": 34.5
+  },
+  {
+    "page": 1,
+    "text": "FERIA Y CONCURSO DE PROYECTOS FIIS 2026-II",
+    "x": 298.96,
+    "y": 559,
+    "width": 235.46,
+    "height": 9.47
+  },
+  {
+    "page": 1,
+    "text": "UNIVERSIDAD NACIONALDE INGENIERÍA",
+    "x": 629.43,
+    "y": 32,
+    "width": 188.46,
+    "height": 24
+  },
+  {
+    "page": 1,
+    "text": "FIIS / Ingeniería de Sistemas",
+    "x": 629.43,
+    "y": 61,
+    "width": 188.46,
+    "height": 10.62
+  },
+  {
+    "page": 1,
+    "text": "FERIA DE PROYECTOS / 2026-II",
+    "x": 582.43,
+    "y": 101,
+    "width": 235.46,
+    "height": 10.75
+  },
+  {
+    "page": 1,
+    "text": "Continúa",
+    "x": 582.43,
+    "y": 126.75,
+    "width": 235.46,
+    "height": 41
+  },
+  {
+    "page": 1,
+    "text": "Alerta temprana y acompañamiento universitario",
+    "x": 582.43,
+    "y": 178.75,
+    "width": 235.46,
+    "height": 68.04
+  },
+  {
+    "page": 1,
+    "text": "Señales comprensibles para orientar la tutoría y dar seguimiento a cada caso.",
+    "x": 582.43,
+    "y": 260.79,
+    "width": 235.46,
+    "height": 30.4
+  },
+  {
+    "page": 1,
+    "text": "Panel general del software",
+    "x": 582.43,
+    "y": 464,
+    "width": 235.46,
+    "height": 10.88
+  },
+  {
+    "page": 1,
+    "text": "Tecnología para apoyarla revisión humana",
+    "x": 582.43,
+    "y": 505,
+    "width": 235.46,
+    "height": 32.4
+  },
+  {
+    "page": 1,
+    "text": "REACT + TYPESCRIPT / JAVA + SPRING BOOT",
+    "x": 582.43,
+    "y": 559,
+    "width": 235.46,
+    "height": 9.47
+  },
+  {
+    "page": 2,
+    "text": "01 / DETECTAR",
+    "x": 24,
+    "y": 38,
+    "width": 235.46,
+    "height": 11.01
+  },
+  {
+    "page": 2,
+    "text": "Del dato al seguimiento",
+    "x": 24,
+    "y": 61.01,
+    "width": 235.46,
+    "height": 22.68
+  },
+  {
+    "page": 2,
+    "text": "La ficha reúne cortes de las semanas 4 a 6 y conserva el historial de cada estudiante.",
+    "x": 24,
+    "y": 97.69,
+    "width": 235.46,
+    "height": 29.18
+  },
+  {
+    "page": 2,
+    "text": "Cinco dimensiones en la demo",
+    "x": 24,
+    "y": 142.87,
+    "width": 235.46,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Académica",
+    "x": 37,
+    "y": 166.23,
+    "width": 222.46,
+    "height": 13.82
+  },
+  {
+    "page": 2,
+    "text": "Desvinculación",
+    "x": 37,
+    "y": 186.06,
+    "width": 222.46,
+    "height": 13.82
+  },
+  {
+    "page": 2,
+    "text": "Económica",
+    "x": 37,
+    "y": 205.88,
+    "width": 222.46,
+    "height": 13.82
+  },
+  {
+    "page": 2,
+    "text": "Institucional",
+    "x": 37,
+    "y": 225.7,
+    "width": 222.46,
+    "height": 13.82
+  },
+  {
+    "page": 2,
+    "text": "Trayectoria",
+    "x": 37,
+    "y": 245.53,
+    "width": 222.46,
+    "height": 13.82
+  },
+  {
+    "page": 2,
+    "text": "Ruta de atención",
+    "x": 24,
+    "y": 270.35,
+    "width": 235.46,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "01",
+    "x": 24,
+    "y": 294.71,
+    "width": 22,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Revisar la señal y su evidencia.",
+    "x": 54,
+    "y": 295.71,
+    "width": 205.46,
+    "height": 13.57
+  },
+  {
+    "page": 2,
+    "text": "02",
+    "x": 24,
+    "y": 317.28,
+    "width": 22,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Priorizar la alerta según su nivel.",
+    "x": 54,
+    "y": 318.28,
+    "width": 205.46,
+    "height": 13.57
+  },
+  {
+    "page": 2,
+    "text": "03",
+    "x": 24,
+    "y": 339.85,
+    "width": 22,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Asignar un tutor de la facultad.",
+    "x": 54,
+    "y": 340.85,
+    "width": 205.46,
+    "height": 13.57
+  },
+  {
+    "page": 2,
+    "text": "04",
+    "x": 24,
+    "y": 362.42,
+    "width": 22,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Registrar la intervención y actualizar su estado.",
+    "x": 54,
+    "y": 363.42,
+    "width": 205.46,
+    "height": 13.57
+  },
+  {
+    "page": 2,
+    "text": "Seguimiento con responsable y estado.",
+    "x": 24,
+    "y": 496.33,
+    "width": 235.46,
+    "height": 10.62
+  },
+  {
+    "page": 2,
+    "text": "HISTORIAL Y REVISIÓN HUMANA",
+    "x": 24,
+    "y": 559,
+    "width": 235.46,
+    "height": 9.47
+  },
+  {
+    "page": 2,
+    "text": "02 / ENTENDER",
+    "x": 307.46,
+    "y": 38,
+    "width": 235.46,
+    "height": 11.01
+  },
+  {
+    "page": 2,
+    "text": "Explicaciones que se pueden revisar",
+    "x": 307.46,
+    "y": 61.01,
+    "width": 235.46,
+    "height": 45.36
+  },
+  {
+    "page": 2,
+    "text": "La ficha muestra cuánto aporta cada dimensión a la puntuación demostrativa y permite consultar la señal utilizada.",
+    "x": 307.46,
+    "y": 120.37,
+    "width": 235.46,
+    "height": 43.78
+  },
+  {
+    "page": 2,
+    "text": "Aportes de las dimensiones en un caso ficticio.",
+    "x": 307.46,
+    "y": 298.44,
+    "width": 235.46,
+    "height": 10.37
+  },
+  {
+    "page": 2,
+    "text": "¿Qué significa p.p.?",
+    "x": 307.46,
+    "y": 325.81,
+    "width": 235.46,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Son puntos porcentuales. Pasar de 13,03 % a 15,67 % representa un aumento de 2,64 p.p.",
+    "x": 307.46,
+    "y": 348.17,
+    "width": 235.46,
+    "height": 28
+  },
+  {
+    "page": 2,
+    "text": "Verificación humana",
+    "x": 307.46,
+    "y": 393.17,
+    "width": 235.46,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "El tutor revisa la evidencia, confirma una señal o solicita su corrección. El sistema conserva la nota, el autor y la fecha.",
+    "x": 307.46,
+    "y": 412.53,
+    "width": 235.46,
+    "height": 42.24
+  },
+  {
+    "page": 2,
+    "text": "La demo explica una fórmula ilustrativa. El cálculo de valores SHAP del modelo entrenado queda pendiente.",
+    "x": 307.46,
+    "y": 479.77,
+    "width": 235.46,
+    "height": 26
+  },
+  {
+    "page": 2,
+    "text": "XAI / INTELIGENCIA ARTIFICIAL EXPLICABLE",
+    "x": 307.46,
+    "y": 559,
+    "width": 235.46,
+    "height": 9.47
+  },
+  {
+    "page": 2,
+    "text": "03 / EXPLORAR",
+    "x": 590.93,
+    "y": 38,
+    "width": 226.96,
+    "height": 11.01
+  },
+  {
+    "page": 2,
+    "text": "Simular escenarios sin alterar la ficha",
+    "x": 590.93,
+    "y": 61.01,
+    "width": 226.96,
+    "height": 45.36
+  },
+  {
+    "page": 2,
+    "text": "En la ficha del estudiante, abre Explorar escenarios:",
+    "x": 590.93,
+    "y": 120.37,
+    "width": 226.96,
+    "height": 28.67
+  },
+  {
+    "page": 2,
+    "text": "01",
+    "x": 590.93,
+    "y": 161.04,
+    "width": 22,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Ajusta una o más señales de 0 a 100.",
+    "x": 620.93,
+    "y": 162.04,
+    "width": 196.96,
+    "height": 13.95
+  },
+  {
+    "page": 2,
+    "text": "02",
+    "x": 590.93,
+    "y": 183.99,
+    "width": 22,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Pulsa Comparar escenario.",
+    "x": 620.93,
+    "y": 184.99,
+    "width": 196.96,
+    "height": 13.95
+  },
+  {
+    "page": 2,
+    "text": "03",
+    "x": 590.93,
+    "y": 206.94,
+    "width": 22,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "Revisa el cambio de la puntuación.",
+    "x": 620.93,
+    "y": 207.94,
+    "width": 196.96,
+    "height": 13.95
+  },
+  {
+    "page": 2,
+    "text": "Ejemplo del simulador",
+    "x": 590.93,
+    "y": 353.92,
+    "width": 226.96,
+    "height": 15.36
+  },
+  {
+    "page": 2,
+    "text": "De 35,70 % a 25,33 %",
+    "x": 590.93,
+    "y": 375.28,
+    "width": 226.96,
+    "height": 19
+  },
+  {
+    "page": 2,
+    "text": "Al cambiar Académica de 81 a 40, la fórmula varía -10,37 p.p. en este caso ficticio.",
+    "x": 590.93,
+    "y": 401.28,
+    "width": 226.96,
+    "height": 26.6
+  },
+  {
+    "page": 2,
+    "text": "El escenario conserva intactos los cortes, las alertas y las intervenciones.",
+    "x": 590.93,
+    "y": 449.88,
+    "width": 226.96,
+    "height": 26.6
+  },
+  {
+    "page": 2,
+    "text": "Una variación del simulador no demuestra el efecto de una tutoría ni garantiza la retención.",
+    "x": 590.93,
+    "y": 485.48,
+    "width": 226.96,
+    "height": 25.4
+  },
+  {
+    "page": 2,
+    "text": "ESCENARIOS HIPOTÉTICOS / DATOS FICTICIOS",
+    "x": 590.93,
+    "y": 559,
+    "width": 226.96,
+    "height": 9.47
+  }
+]
