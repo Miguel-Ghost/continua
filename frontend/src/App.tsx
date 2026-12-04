@@ -483,7 +483,7 @@ export default function App() {
               </div>
               <button className="button" onClick={() => navigate("demo")}>
                 <Presentation size={17} />
-                Iniciar recorrido para jurados
+                Iniciar recorrido
               </button>
             </section>
           )}

@@ -299,7 +299,7 @@ function CaseJourney({
   return (
     <section
       className="jury-demo"
-      aria-label="Presentación guiada para jurados"
+      aria-label="Presentación guiada del proyecto"
     >
       <div className="jury-toolbar">
         <span className="jury-kicker">
