@@ -50,21 +50,21 @@ const stages = [
     question: "¿A quién acompañamos primero?",
     duration: "45 s",
     icon: Activity,
-    cue: "Parte del panorama real de la demostración. Selecciona un caso y muestra sus cortes: una puntuación orienta la revisión; no determina el destino de una persona.",
+    cue: "Parte del panorama registrado. Selecciona un caso y muestra sus cortes: una puntuación orienta la revisión; no determina el destino de una persona.",
   },
   {
     title: "Comprender",
     question: "Una alerta que podemos explicar.",
     duration: "60 s",
     icon: Sparkles,
-    cue: "Explica la referencia y los aportes positivos y negativos. Abre una señal para mostrar su evidencia. La descomposición corresponde a una fórmula ilustrativa; no es SHAP ni un modelo entrenado.",
+    cue: "Explica la referencia y los aportes positivos y negativos. Abre una señal para mostrar su evidencia. La descomposición corresponde a una fórmula ponderada; no es SHAP ni un modelo predictivo entrenado.",
   },
   {
     title: "Explorar",
     question: "¿Qué cambiaría en este escenario?",
     duration: "90 s",
     icon: FlaskConical,
-    cue: "Selecciona el escenario combinado y pide a Java que lo evalúe. Compara el registro y el escenario, cambia un deslizador y vuelve a calcular. Son señales hipotéticas; no una reducción de abandono demostrada.",
+    cue: "Selecciona el escenario combinado y pide a Java que lo evalúe. Compara el registro y el escenario, cambia un deslizador y vuelve a calcular. Son señales hipotéticas sujetas a validación.",
   },
   {
     title: "Acompañar",
@@ -95,6 +95,7 @@ interface Props {
   onStudent: (student: Student) => void;
   onAssign: (alert: Alert) => void;
   onIntervention: (intervention: Intervention) => void;
+  onAssistant: (student: Student) => void;
 }
 
 export default function DemoStudio(props: Props) {
@@ -131,6 +132,7 @@ function CaseJourney({
   onStudent,
   onAssign,
   onIntervention,
+  onAssistant,
 }: Props & {
   student: Student;
   candidates: Student[];
@@ -297,11 +299,11 @@ function CaseJourney({
   return (
     <section
       className="jury-demo"
-      aria-label="Demostración guiada para jurados"
+      aria-label="Presentación guiada para jurados"
     >
       <div className="jury-toolbar">
         <span className="jury-kicker">
-          <Play size={15} /> DEMO PARA JURADOS <span>4 minutos</span>
+          <Play size={15} /> PRESENTACIÓN DEL PROYECTO <span>4 minutos</span>
         </span>
         <button className="button button-white" onClick={onPresent}>
           {presenting ? <X size={16} /> : <Focus size={16} />}
@@ -349,7 +351,7 @@ function CaseJourney({
         <div>
           <Users size={19} />
           <strong>{data.students.length}</strong>
-          <span>estudiantes ficticios</span>
+          <span>expedientes en seguimiento</span>
         </div>
         <div>
           <Activity size={19} />
@@ -369,7 +371,7 @@ function CaseJourney({
           <span>tutores registrados</span>
         </div>
       </div>
-      <nav className="jury-stages" aria-label="Momentos de la demostración">
+      <nav className="jury-stages" aria-label="Momentos de la presentación">
         {stages.map((item, index) => (
           <button
             key={item.title}
@@ -397,9 +399,9 @@ function CaseJourney({
           <h2>{stages[stage].question}</h2>
         </div>
         <label className="jury-case-picker">
-          Caso de demostración
+          Expediente seleccionado
           <select
-            aria-label="Seleccionar caso de demostración"
+            aria-label="Seleccionar expediente del recorrido"
             value={student.id}
             onChange={(event) => onSelect(Number(event.target.value))}
           >
@@ -416,8 +418,8 @@ function CaseJourney({
         <div>
           <strong>{student.name}</strong>
           <span>
-            {student.code} · {student.faculty} · Ciclo {student.cycle} · Caso
-            ficticio
+            {student.code} · {student.faculty} · Ciclo {student.cycle} · Caso de
+            presentación
           </span>
         </div>
         <Badge level={student.level} />
@@ -545,7 +547,9 @@ function CaseJourney({
                 <div className="jury-panel-heading">
                   <div>
                     <h3>Cinco señales. Una explicación visible.</h3>
-                    <p>Aportes frente a la referencia ilustrativa de 50/100</p>
+                    <p>
+                      Aportes frente a la referencia de comparación de 50/100
+                    </p>
                   </div>
                 </div>
                 <div className="jury-contributions">
@@ -611,8 +615,8 @@ function CaseJourney({
                   </span>
                 </div>
                 <p className="jury-caption">
-                  Descomposición exacta de una fórmula demostrativa. No
-                  corresponde a SHAP ni a un modelo entrenado.
+                  Descomposición exacta de una fórmula ponderada. No corresponde
+                  a SHAP ni a un modelo entrenado.
                 </p>
               </aside>
             </div>
@@ -852,6 +856,13 @@ function CaseJourney({
                 </div>
               </div>
               <div className="jury-action-buttons">
+                <button
+                  className="button button-white"
+                  onClick={() => onAssistant(student)}
+                >
+                  <Sparkles size={17} />
+                  Preparar plan con el copiloto
+                </button>
                 {intervention ? (
                   <button
                     className="button button-primary"
@@ -942,8 +953,8 @@ function CaseJourney({
                 Una decisión comprensible. Un seguimiento con responsable.
               </h3>
               <p>
-                La demo conecta detección, explicación, escenarios y atención,
-                con el expediente original como referencia.
+                El recorrido conecta detección, explicación, escenarios y
+                atención, con el expediente original como referencia.
               </p>
             </div>
           </div>
@@ -980,11 +991,11 @@ function CaseJourney({
       </details>
       <p className="jury-disclosure">
         <Info size={15} />
-        Datos ficticios · Fórmula ilustrativa sin entrenamiento · Sin
-        predicciones validadas ni efectos causales demostrados
+        Entorno de presentación · Fórmula ponderada · Escenarios hipotéticos
+        sujetos a revisión humana
       </p>
       <section className="jury-print-summary">
-        <h1>Continúa · Resumen del caso demostrativo</h1>
+        <h1>Continúa · Resumen del caso</h1>
         <p>
           {student.name} · {student.code} · {student.faculty}
         </p>
@@ -999,8 +1010,9 @@ function CaseJourney({
           </p>
         ))}
         <p>
-          Datos ficticios. Los escenarios no modifican el expediente ni
-          demuestran el efecto de una intervención. Requiere revisión humana.
+          Registros sintéticos del entorno de presentación. Los escenarios no
+          modifican el expediente ni demuestran el efecto de una intervención.
+          Requiere revisión humana.
         </p>
       </section>
     </section>

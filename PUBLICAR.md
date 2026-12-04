@@ -12,7 +12,7 @@ Puedes abrir directamente [Publicar Continúa en Render](https://render.com/depl
 2. Selecciona **New → Blueprint** y conecta `Miguel-Ghost/continua`, rama `main`.
 3. Render detectará `render.yaml`. Revisa que el servicio `continua` use **Docker** y el plan **Free** y confirma su creación.
 4. Espera a que aparezca **Live**. Copia la dirección pública que Render asigne. El nombre puede variar; utiliza la URL real del panel.
-5. Abre esa dirección: ya contiene React, Java y los datos ficticios. Prueba **Explorar la demostración** y el simulador desde una ficha de estudiante.
+5. Abre esa dirección: ya contiene React, Java y los datos ficticios. Prueba **Explorar la plataforma** y el simulador desde una ficha de estudiante.
 6. Comprueba también `https://TU-SERVICIO.onrender.com/api/health`: debe devolver `{"status":"UP","service":"continua-api"}` (el orden puede variar).
 
 El Dockerfile compila React, ejecuta las pruebas de Java y empaqueta todo en un JAR. Java escucha en `0.0.0.0` y utiliza el puerto que asigna Render. El contenedor se ejecuta sin usuario root.

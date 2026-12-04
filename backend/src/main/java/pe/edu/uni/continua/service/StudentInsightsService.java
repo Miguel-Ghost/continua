@@ -17,7 +17,7 @@ import pe.edu.uni.continua.service.Commands.*;
 public class StudentInsightsService {
     private static final int REFERENCE_VALUE = 50;
     private static final double REFERENCE_PROBABILITY = RiskEngine.BASE + RiskEngine.SCALE * .5;
-    private static final String METHOD = "Descomposición exacta de la fórmula demostrativa; no es SHAP";
+    private static final String METHOD = "Descomposición exacta de la fórmula ponderada; no es SHAP";
     private final WorkspaceRepository workspace;
     private final InsightRepository insights;
     private final RiskEngine risk;
@@ -84,7 +84,7 @@ public class StudentInsightsService {
         boolean available = supported(latest, currentMetadata);
         List<Factor> factors = available ? Arrays.stream(RiskDimension.values()).map(d -> new Factor(
                 d.key(), d.label(), d.value(latest), REFERENCE_VALUE,
-                contribution(d, d.value(latest) - REFERENCE_VALUE), "Registro de demostración",
+                contribution(d, d.value(latest) - REFERENCE_VALUE), "Registro de presentación",
                 "Señal normalizada " + d.value(latest) + "/100 en la semana " + latest.week()
                     + ". No incluye entregas, notas ni accesos originales del LMS.",
                 latestReview(reviews, latest.week(), d.key())))
@@ -105,7 +105,7 @@ public class StudentInsightsService {
                 after.probability(), comparable ? delta : null, summary, deltaFactors));
         }
         String protocol = switch (student.level()) {
-            case "HIGH" -> "Dos cortes consecutivos superan el umbral medio; el último alcanza el alto y la facultad supera la puerta de calidad demostrativa.";
+            case "HIGH" -> "Dos cortes consecutivos superan el umbral medio; el último alcanza el alto y la facultad supera la puerta de calidad configurada.";
             case "MEDIUM" -> student.qualityPassed()
                 ? "Hay persistencia de señales sobre el umbral medio. Corresponde revisión y seguimiento programado."
                 : "La puerta de calidad de esta facultad exige revisión humana y limita la clasificación al nivel medio.";
@@ -115,7 +115,7 @@ public class StudentInsightsService {
             default -> "El caso está materializado; no corresponde evaluación preventiva.";
         };
         String summary = available
-            ? "La puntuación se explica con cinco señales administrativas. Los aportes se comparan con una referencia ilustrativa de 50/100 por dimensión."
+            ? "La puntuación se explica con cinco señales administrativas. Los aportes se comparan con una referencia de 50/100 por dimensión."
             : "La versión o puntuación guardada no coincide con el motor disponible. No se generan explicaciones ni escenarios para este corte.";
         return new Explanation(available, currentMetadata == null ? "Desconocida" : currentMetadata.modelVersion(),
             METHOD, latest.week(), latest.probability(), REFERENCE_PROBABILITY, REFERENCE_VALUE, summary,
@@ -130,7 +130,7 @@ public class StudentInsightsService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Este estudiante no tiene un corte preventivo disponible para simular.");
         Snapshot recorded = student.history().getLast();
         if (!supported(recorded, metadata(id).get(recorded.week())))
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "El corte no es compatible con el motor demostrativo actual.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El corte no es compatible con el motor actual.");
         double probability = risk.demonstrate(body.academic(), body.disengagement(), body.economic(), body.institutional(), body.trajectory());
         Snapshot hypothetical = new Snapshot(recorded.week(), probability, body.academic(), body.disengagement(),
             body.economic(), body.institutional(), body.trajectory());

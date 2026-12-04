@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import type { Student, Alert, Intervention, Workspace } from "./types";
 import StudentInsights from "./StudentInsights";
+import type { AssignmentDraft } from "./types";
 import { chartPalette } from "./theme";
 import {
   Modal,
@@ -258,8 +259,8 @@ export function SnapshotForm({
         <div className="info-banner amber">
           <Info size={19} />
           <span>
-            Señales ficticias de 0 a 100. Un valor mayor indica una señal de
-            riesgo mayor. El cálculo es demostrativo.
+            Señales normalizadas de 0 a 100. Un valor mayor indica una señal de
+            riesgo mayor dentro de la fórmula ponderada.
           </span>
         </div>
         {Object.entries(dimensionLabels).map(([key, label]) => (
@@ -291,11 +292,13 @@ export function SnapshotForm({
 }
 export function AssignForm({
   alert,
+  draft,
   data,
   mutate,
   onClose,
 }: {
   alert: Alert;
+  draft?: AssignmentDraft;
   data: Workspace;
   mutate: Mutate;
   onClose: () => void;
@@ -384,7 +387,7 @@ export function AssignForm({
             required
             maxLength={300}
             rows={3}
-            defaultValue={alert.action}
+            defaultValue={draft?.action ?? alert.action}
           />
         </label>
         <label>
@@ -395,6 +398,7 @@ export function AssignForm({
             maxLength={2000}
             rows={3}
             placeholder="Describe la verificación y el acuerdo inicial. Evita datos clínicos o sensibles."
+            defaultValue={draft?.note ?? ""}
           />
         </label>
         <label className="checkbox-label">
@@ -569,6 +573,7 @@ export function StudentDetail({
   onSnapshot,
   onOptOut,
   onReviewSaved,
+  onAssistant,
 }: {
   student: Student;
   data: Workspace;
@@ -577,6 +582,7 @@ export function StudentDetail({
   onSnapshot: () => void;
   onOptOut: () => void;
   onReviewSaved: () => Promise<void>;
+  onAssistant: () => void;
 }) {
   const latest = student.history.at(-1);
   const canManage = data.user.role !== "TUTOR";
@@ -611,9 +617,14 @@ export function StudentDetail({
             {student.email}
           </span>
         </div>
+        {!student.optedOut && !student.materialized && latest && (
+          <button className="button button-primary" onClick={onAssistant}>
+            Consultar al copiloto
+          </button>
+        )}
         <div className="detail-grid profile-overview">
           <section className="detail-panel">
-            <h3>Trayectoria del IDRA demostrativo</h3>
+            <h3>Trayectoria del IDRA</h3>
             <div className="profile-score">
               <strong>{latest ? percent(latest.probability, 1) : "—"}</strong>
               <span>

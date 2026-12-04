@@ -112,7 +112,7 @@ export function StudentsView({
                   <th>Estudiante</th>
                   <th>Facultad / ciclo</th>
                   <th>Nivel de riesgo</th>
-                  <th>IDRA demo</th>
+                  <th>IDRA</th>
                   <th>Último corte</th>
                   <th />
                 </tr>
@@ -304,7 +304,7 @@ export function AlertsView({
                   <div className="alert-side">
                     <strong>
                       {percent(s.history.at(-1)?.probability || 0, 1)}
-                      <small>IDRA demo</small>
+                      <small>IDRA</small>
                     </strong>
                     {a.status === "QUEUED" ? (
                       <button
@@ -504,9 +504,9 @@ export function ModelView() {
       <div className="info-banner amber">
         <Info size={21} />
         <span>
-          <strong>Motor demostrativo, sin entrenamiento.</strong> Los resultados
-          de esta aplicación no son predicciones validadas ni valores SHAP. El
-          artículo no adjunta el modelo entrenado.
+          <strong>IDRA con fórmula ponderada.</strong> Los resultados de esta
+          aplicación no son predicciones validadas ni valores SHAP. El artículo
+          no adjunta el modelo entrenado.
         </span>
       </div>
       <div className="two-columns">
@@ -557,7 +557,7 @@ export function ModelView() {
           <h2>Las siete dimensiones</h2>
           <p>
             Se utilizan cinco dimensiones administrativas. Los valores de
-            entrada van de 0 a 100 y representan señales ficticias normalizadas.
+            entrada van de 0 a 100 y representan señales normalizadas del corte.
           </p>
           <div className="dimensions-list">
             {Object.values(dimensionLabels).map((d) => (
@@ -565,7 +565,7 @@ export function ModelView() {
                 <span>{d}</span>
                 <span className="dimension-state">
                   <Check size={14} />
-                  Incluida en demo
+                  Disponible
                 </span>
               </div>
             ))}
@@ -586,12 +586,26 @@ export function ModelView() {
           </p>
         </section>
       </div>
+      <section className="card content-card">
+        <h2>Procesamiento de lenguaje local</h2>
+        <p>
+          El copiloto utiliza un clasificador Naive Bayes con ejemplos de
+          consultas en español para distinguir resúmenes, planes, contacto,
+          verificación y cambios entre cortes. Las respuestas se construyen con
+          el protocolo y el expediente autorizado, mostrando sus fuentes.
+        </p>
+        <p className="fine-print">
+          Esta clasificación de consultas es independiente del IDRA. No usa un
+          modelo generativo externo ni convierte el puntaje del expediente en
+          una predicción validada.
+        </p>
+      </section>
       <section className="card content-card model-formula">
-        <h2>Cálculo ilustrativo del IDRA</h2>
+        <h2>Cálculo del IDRA</h2>
         <p>
           El motor usa una suma ponderada determinista, con pesos inspirados en
           la distribución de importancia del artículo. Esta fórmula fue creada
-          para demostrar el software y no reproduce la regresión logística de la
+          para explorar el protocolo y no reproduce la regresión logística de la
           investigación.
         </p>
         <code>
@@ -722,10 +736,10 @@ export function GovernanceView({
       <div className="info-banner">
         <Info size={20} />
         <span>
-          <strong>Entorno de demostración.</strong> Los registros son ficticios.
-          Un despliegue institucional requiere configurar TLS, cifrado de
-          almacenamiento, doble factor, respaldos y las autorizaciones
-          correspondientes.
+          <strong>Entorno de presentación.</strong> Esta instancia utiliza
+          registros sintéticos. Un despliegue institucional requiere configurar
+          TLS, cifrado de almacenamiento, doble factor, respaldos y las
+          autorizaciones correspondientes.
         </span>
       </div>
       <section className="card">

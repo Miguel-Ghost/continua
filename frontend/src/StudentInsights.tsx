@@ -16,7 +16,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { api } from "./api";
-import { Badge, Empty, dimensionLabels, percent, date } from "./components";
+import {
+  Badge,
+  Empty,
+  dimensionLabels,
+  percent,
+  date,
+  engineVersion,
+} from "./components";
 import type {
   DimensionKey,
   Explanation,
@@ -97,7 +104,7 @@ export default function StudentInsights({
           <h3>Detrás de la alerta, hay un contexto.</h3>
           <p>Explora los datos, prueba una hipótesis y deja tu verificación.</p>
         </div>
-        <span className="insights-demo">Motor demostrativo</span>
+        <span className="insights-demo">Explicación del IDRA</span>
       </header>
       <div
         className="insight-tabs"
@@ -236,10 +243,11 @@ function ExplanationPanel({
             {strongest ? (
               <>
                 La dimensión <strong>{strongest.label.toLowerCase()}</strong>{" "}
-                aporta el mayor incremento frente a la referencia ilustrativa.
+                aporta el mayor incremento frente a la referencia de
+                comparación.
               </>
             ) : (
-              "Ninguna dimensión incrementa la puntuación frente a la referencia ilustrativa."
+              "Ninguna dimensión incrementa la puntuación frente a la referencia de comparación."
             )}
             {favorable && (
               <>
@@ -259,7 +267,7 @@ function ExplanationPanel({
       </div>
       <div className="explanation-math">
         <div>
-          <span>Referencia ilustrativa</span>
+          <span>Referencia de comparación</span>
           <strong>{percent(explanation.referenceProbability, 1)}</strong>
           <small>{explanation.referenceValue}/100 en cada dimensión</small>
         </div>
@@ -275,7 +283,7 @@ function ExplanationPanel({
         </div>
         <span className="math-sign">=</span>
         <div className="math-result">
-          <span>IDRA registrado · demo</span>
+          <span>IDRA registrado</span>
           <strong>{percent(explanation.probability || 0, 2)}</strong>
           <small>Valores redondeados para lectura</small>
         </div>
@@ -371,9 +379,9 @@ function ExplanationPanel({
                     </p>
                   )}
                   <small>
-                    Versión: {explanation.modelVersion}. Un valor mayor
-                    representa una señal normalizada mayor, no un conteo de
-                    eventos.
+                    Versión: {engineVersion(explanation.modelVersion)}. Un valor
+                    mayor representa una señal normalizada mayor, no un conteo
+                    de eventos.
                   </small>
                 </div>
               )}
@@ -541,7 +549,7 @@ function ScenarioPanel({
                 <Check size={15} />
                 Escenario evaluado por el backend Java
               </span>
-              <small>{result.modelVersion}</small>
+              <small>{engineVersion(result.modelVersion)}</small>
             </div>
             <div className="scenario-metrics">
               <div>
@@ -672,8 +680,8 @@ function ChangesPanel({ explanation }: { explanation: Explanation }) {
         ))}
       </div>
       <p className="insight-footnote">
-        Versión actual: {explanation.modelVersion}. Los cortes incompatibles se
-        identifican sin inventar una explicación.
+        Versión actual: {engineVersion(explanation.modelVersion)}. Los cortes
+        incompatibles se identifican sin inventar una explicación.
       </p>
     </>
   );

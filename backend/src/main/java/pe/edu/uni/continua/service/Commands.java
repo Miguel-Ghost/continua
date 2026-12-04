@@ -14,6 +14,8 @@ public final class Commands {
     public record AssignAlert(@NotNull @Positive Long tutorId, boolean reviewed,
         @NotBlank @Size(max=300) String action, @NotBlank @Size(max=2000) String note) {}
     public record UpdateIntervention(@NotBlank String status, @NotBlank @Size(max=2000) String note) {}
+    public record AssistantRequest(@NotBlank @Pattern(regexp="brief|plan|contact|quality|changes|question") String task,
+        @Size(max=500) String question) {}
     public record SimulateScenario(@NotNull @Min(0) @Max(100) Integer academic,
         @NotNull @Min(0) @Max(100) Integer disengagement, @NotNull @Min(0) @Max(100) Integer economic,
         @NotNull @Min(0) @Max(100) Integer institutional, @NotNull @Min(0) @Max(100) Integer trajectory) {}

@@ -80,6 +80,7 @@ export interface Workspace {
   demo: boolean;
 }
 export type Page =
+  | "assistant"
   | "demo"
   | "dashboard"
   | "students"
@@ -157,4 +158,28 @@ export interface Scenario {
   hypotheticalLevel: Level;
   factors: FactorChange[];
   scope: string;
+}
+export type AssistantTask =
+  | "brief"
+  | "plan"
+  | "contact"
+  | "quality"
+  | "changes";
+export interface AssignmentDraft {
+  action: string;
+  note: string;
+}
+export interface AssistantResponse {
+  intent: string;
+  title: string;
+  summary: string;
+  observations: string[];
+  plan: { when: string; title: string; detail: string; owner: string }[];
+  contactDraft: string;
+  questions: string[];
+  evidence: { label: string; detail: string; source: string }[];
+  method: string;
+  scope: string;
+  suggestedAction: string;
+  suggestedNote: string;
 }

@@ -265,7 +265,7 @@ export default function Dashboard({
           </div>
           <div className="chart-note">
             <TrendingUp size={14} />
-            Señales demostrativas antes de aplicar persistencia y revisión por
+            Puntuaciones por corte antes de aplicar persistencia y revisión por
             facultad.
           </div>
         </section>
@@ -350,7 +350,7 @@ export default function Dashboard({
                   <tr>
                     <th>Estudiante</th>
                     <th>Nivel de riesgo</th>
-                    <th>IDRA demo</th>
+                    <th>IDRA</th>
                     <th>Atención</th>
                   </tr>
                 </thead>

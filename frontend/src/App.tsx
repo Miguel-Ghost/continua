@@ -22,12 +22,21 @@ import {
   Leaf,
   Check,
   Presentation,
+  Sparkles,
 } from "lucide-react";
 import { api, ApiError, resetCsrf, serverAppUrl } from "./api";
-import type { Workspace, Student, Alert, Intervention, Page } from "./types";
+import type {
+  Workspace,
+  Student,
+  Alert,
+  Intervention,
+  Page,
+  AssignmentDraft,
+} from "./types";
 import { Logo, Avatar, Select, Loading, Modal } from "./components";
 import Dashboard from "./Dashboard";
 import DemoStudio from "./DemoStudio";
+import Copilot from "./Copilot";
 import {
   StudentsView,
   AlertsView,
@@ -48,7 +57,8 @@ import type { Mutate } from "./Forms";
 
 const navigation = [
   { id: "dashboard", name: "Vista general", icon: LayoutDashboard },
-  { id: "demo", name: "Demo para jurados", icon: Presentation },
+  { id: "demo", name: "Presentación del proyecto", icon: Presentation },
+  { id: "assistant", name: "Copiloto", icon: Sparkles },
   { id: "students", name: "Estudiantes", icon: Users },
   { id: "alerts", name: "Centro de alertas", icon: BellRing },
   { id: "interventions", name: "Intervenciones", icon: HeartHandshake },
@@ -59,7 +69,7 @@ const navigation = [
 type ModalState =
   | { type: "create" }
   | { type: "student" | "edit" | "snapshot" | "optout"; student: Student }
-  | { type: "assign"; alert: Alert }
+  | { type: "assign"; alert: Alert; draft?: AssignmentDraft }
   | { type: "intervention"; intervention: Intervention }
   | { type: "help" }
   | null;
@@ -77,6 +87,9 @@ export default function App() {
   const [mobile, setMobile] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [presenting, setPresenting] = useState(false);
+  const [assistantStudentId, setAssistantStudentId] = useState<number | null>(
+    null,
+  );
   const load = useCallback(async () => {
     try {
       const workspace = await api<Workspace>("/workspace");
@@ -124,6 +137,11 @@ export default function App() {
     setSearch("");
     setPresenting(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const openAssistant = (student: Student) => {
+    setAssistantStudentId(student.id);
+    setModal(null);
+    navigate("assistant");
   };
   const mutate: Mutate = async (path, method, body, message) => {
     try {
@@ -214,7 +232,7 @@ export default function App() {
         "Facultad",
         "Ciclo",
         "Nivel",
-        "IDRA_demostrativo",
+        "IDRA_ponderado",
         "Semana",
         "Fuera_del_piloto",
       ],
@@ -244,12 +262,12 @@ export default function App() {
     anchor.click();
     URL.revokeObjectURL(url);
     setToast(
-      "Reporte seudonimizado descargado. Contiene puntuaciones demostrativas.",
+      "Reporte seudonimizado descargado con las puntuaciones registradas.",
     );
   }
   return (
     <div
-      className={`app-shell ${page === "demo" && presenting ? "is-presenting" : ""}`}
+      className={`app-shell ${page === "demo" && presenting ? "is-presenting" : ""} ${page === "assistant" ? "assistant-shell" : ""}`}
     >
       <a className="skip-link" href="#main">
         Saltar al contenido
@@ -288,7 +306,7 @@ export default function App() {
         <nav aria-label="Navegación principal">
           {navigation.map((n, i) => (
             <div key={n.id}>
-              {i === 6 && <div className="nav-divider" />}
+              {i === 7 && <div className="nav-divider" />}
               <button
                 className={`nav-item ${page === n.id ? "active" : ""}`}
                 onClick={() => navigate(n.id)}
@@ -441,8 +459,8 @@ export default function App() {
         </div>
         <main id="main">
           <div className="demo-label">
-            <span>ENTORNO DE DEMOSTRACIÓN</span>Datos ficticios · IDRA
-            ilustrativo · Revisión humana
+            <span>ENTORNO DE PRESENTACIÓN</span>Revisión humana · Trazabilidad
+            del expediente
           </div>
           {error && (
             <div className="form-error" role="alert">
@@ -465,7 +483,7 @@ export default function App() {
               </div>
               <button className="button" onClick={() => navigate("demo")}>
                 <Presentation size={17} />
-                Iniciar demo para jurados
+                Iniciar recorrido para jurados
               </button>
             </section>
           )}
@@ -479,6 +497,7 @@ export default function App() {
               }}
               onStudent={(student) => setModal({ type: "student", student })}
               onAssign={(alert) => setModal({ type: "assign", alert })}
+              onAssistant={openAssistant}
               onIntervention={(intervention) =>
                 setModal({ type: "intervention", intervention })
               }
@@ -492,6 +511,19 @@ export default function App() {
               onPage={navigate}
               onAssign={(alert) => setModal({ type: "assign", alert })}
               onExport={exportReport}
+            />
+          )}
+          {page === "assistant" && (
+            <Copilot
+              data={data}
+              initialStudentId={assistantStudentId}
+              onStudent={(student) => setModal({ type: "student", student })}
+              onUsePlan={(student, draft) => {
+                const alert = data.alerts.find(
+                  (a) => a.studentId === student.id && a.status === "QUEUED",
+                );
+                if (alert) setModal({ type: "assign", alert, draft });
+              }}
             />
           )}
           {page === "students" && (
@@ -560,6 +592,7 @@ export default function App() {
       )}
       {modal?.type === "student" && (
         <StudentDetail
+          onAssistant={() => openAssistant(modal.student)}
           onReviewSaved={load}
           student={modal.student}
           data={data}
@@ -573,6 +606,7 @@ export default function App() {
       )}
       {modal?.type === "assign" && (
         <AssignForm
+          draft={modal.draft}
           alert={modal.alert}
           data={data}
           mutate={mutate}
@@ -626,8 +660,9 @@ export default function App() {
             <div className="info-banner amber">
               <AlertCircle size={20} />
               <span>
-                Todos los datos son ficticios. El motor es ilustrativo y
-                requiere un modelo validado antes de un piloto real.
+                Esta instancia usa registros sintéticos para la presentación del
+                proyecto. El IDRA aplica una fórmula ponderada; requiere
+                validación institucional antes de su uso operativo.
               </span>
             </div>
             <button
@@ -796,13 +831,13 @@ function Login({ onLogin }: { onLogin: () => Promise<void> }) {
               void login("admin", "Continua2026!");
             }}
           >
-            Explorar la demostración
+            Explorar la plataforma
             <ChevronRight size={16} />
           </button>
           <p className="login-demo-note">
-            168 estudiantes ficticios · 7 facultades · 14 tutores
+            168 expedientes · 7 facultades · 14 tutores
             <br />
-            Sin información personal real ni predicciones validadas.
+            Entorno de presentación con registros sintéticos.
           </p>
           {serverAppUrl && (
             <p className="login-demo-note">

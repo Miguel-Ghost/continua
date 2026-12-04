@@ -45,6 +45,8 @@ export const weights = {
 };
 export const percent = (value: number, digits = 0) =>
   `${(value * 100).toLocaleString("es-PE", { maximumFractionDigits: digits })}%`;
+export const engineVersion = (value: string) =>
+  value === "continua-demo-v1" ? "IDRA · versión 1" : value;
 export const initials = (name: string) =>
   name
     .split(" ")

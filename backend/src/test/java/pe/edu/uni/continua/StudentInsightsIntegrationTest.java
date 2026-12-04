@@ -39,7 +39,7 @@ class StudentInsightsIntegrationTest {
         for (JsonNode factor : explanation.get("factors")) {
             reconstructed += factor.get("contribution").asDouble();
             assertThat(factor.get("evidence").asText()).contains(factor.get("value").asInt()+"/100", "semana 6");
-            assertThat(factor.get("source").asText()).isEqualTo("Registro de demostración");
+            assertThat(factor.get("source").asText()).isEqualTo("Registro de presentación");
         }
         assertThat(Math.round(reconstructed * 10000) / 10000.0).isEqualTo(explanation.get("probability").asDouble());
         assertThat(explanation.get("method").asText()).contains("no es SHAP");
