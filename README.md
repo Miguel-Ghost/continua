@@ -6,7 +6,7 @@ La aplicación implementa el circuito de seguimiento y atención. El motor IDRA 
 
 Para publicarla en internet, consulta [PUBLICAR.md](PUBLICAR.md). Incluye el backend Java y React en un contenedor para Render, y un flujo de GitHub Actions para conectar el frontend de GitHub Pages con ese backend.
 
-Para la feria, abre **Presentación del proyecto**. Incluye un recorrido de cuatro minutos por detección, explicación, escenarios calculados por Java y asignación humana; una vista para proyectar; comparación de los últimos tres escenarios y un resumen imprimible. El [guion de presentación](DEMO_JURADOS.md) indica qué mostrar y qué explicar en cada momento.
+Para la feria, abre **Presentación del proyecto**. Incluye un recorrido de cuatro minutos por detección, explicación, escenarios calculados por Java y asignación humana; una vista para proyectar; comparación de los últimos tres escenarios y un resumen imprimible. La [guía de presentación](DEMO_JURADOS.md) indica qué mostrar y qué explicar en cada momento.
 
 El **Copiloto** funciona sin API externa: usa un clasificador Naive Bayes para orientar consultas en español y construye resúmenes, planes, mensajes de contacto y verificaciones a partir del expediente autorizado. Es un asistente por protocolos, no un modelo generativo ni un predictor de abandono. Las propuestas pueden copiarse al formulario de asignación para revisión profesional. Consulta [COPILOTO.md](COPILOTO.md).
 

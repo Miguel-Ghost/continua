@@ -982,32 +982,6 @@
   font-size: 0.8125rem;
   text-align: center;
 }
-.jury-presenter {
-  padding: 15px 18px;
-  border: 1px solid #e7ddd4;
-  border-radius: 12px;
-  background: #fff;
-}
-.jury-presenter summary {
-  font-size: 0.8125rem;
-  color: #80624f;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.jury-presenter p {
-  margin-top: 13px;
-  font-size: 0.9375rem;
-  color: #604b3b;
-  max-width: 1000px;
-}
-.jury-presenter > span {
-  display: block;
-  margin-top: 12px;
-  font-size: 0.75rem;
-  color: var(--jury-muted);
-}
 .jury-disclosure {
   display: flex;
   align-items: center;

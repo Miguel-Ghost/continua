@@ -4,7 +4,6 @@ import {
   Check,
   CheckCircle2,
   ClipboardCheck,
-  Clock3,
   Eye,
   FlaskConical,
   Focus,
@@ -50,28 +49,24 @@ const stages = [
     question: "¿A quién acompañamos primero?",
     duration: "45 s",
     icon: Activity,
-    cue: "Parte del panorama registrado. Selecciona un caso y muestra sus cortes: una puntuación orienta la revisión; no determina el destino de una persona.",
   },
   {
     title: "Comprender",
     question: "Una alerta que podemos explicar.",
     duration: "60 s",
     icon: Sparkles,
-    cue: "Explica la referencia y los aportes positivos y negativos. Abre una señal para mostrar su evidencia. La descomposición corresponde a una fórmula ponderada; no es SHAP ni un modelo predictivo entrenado.",
   },
   {
     title: "Explorar",
     question: "¿Qué cambiaría en este escenario?",
     duration: "90 s",
     icon: FlaskConical,
-    cue: "Selecciona el escenario combinado y pide a Java que lo evalúe. Compara el registro y el escenario, cambia un deslizador y vuelve a calcular. Son señales hipotéticas sujetas a validación.",
   },
   {
     title: "Acompañar",
     question: "La tecnología orienta. Tú decides.",
     duration: "45 s",
     icon: HeartHandshake,
-    cue: "Muestra los tutores y su capacidad real. Abre la revisión y asignación, confirma el contexto y registra un acuerdo. La intervención permanece en el sistema; simular no cambia el expediente.",
   },
 ] as const;
 const presets: { id: DemoPreset; title: string; detail: string }[] = [
@@ -978,17 +973,6 @@ function CaseJourney({
           {stage === 3 ? "Volver al inicio" : "Continuar recorrido"}
         </button>
       </div>
-      <details className="jury-presenter">
-        <summary>
-          <Clock3 size={16} />
-          Guion del expositor · {stages[stage].duration}
-        </summary>
-        <p>{stages[stage].cue}</p>
-        <span>
-          Recorrido recomendado: 45 s + 60 s + 90 s + 45 s. Puedes avanzar con
-          los controles del recorrido.
-        </span>
-      </details>
       <p className="jury-disclosure">
         <Info size={15} />
         Entorno de presentación · Fórmula ponderada · Escenarios hipotéticos

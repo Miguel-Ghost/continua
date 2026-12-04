@@ -1,6 +1,6 @@
 # Presentación de Continúa · 4–5 minutos
 
-Abre [Continúa en Render](https://continua.onrender.com/), pulsa **Explorar la plataforma**, después **Iniciar recorrido** y **Vista para proyectar**. El recorrido incluye su propio **Guion del expositor**, desplegable al final de cada momento.
+Abre [Continúa en Render](https://continua.onrender.com/), pulsa **Explorar la plataforma**, después **Iniciar recorrido** y **Vista para proyectar**.
 
 ## 00:00–00:45 · Detectar
 
@@ -44,7 +44,6 @@ Abre **Preparar plan con el copiloto**, consulta «Propón un plan de siete día
 
 - Abre el enlace de Render con antelación para que el servicio gratuito esté activo.
 - Comprueba el inicio de sesión, la selección del caso y un cálculo antes de comenzar.
-- Mantén cerrado el guion mientras presentas; ábrelo solo como apoyo.
 - Si ya asignaste el caso en un ensayo, muestra su seguimiento o elige otro caso pendiente. No necesitas borrar información.
 - Conserva la distinción entre resultados del artículo, registros sintéticos del prototipo y escenarios hipotéticos.
 
