@@ -6,6 +6,8 @@ La aplicación implementa el circuito de seguimiento y atención. El motor IDRA 
 
 Para publicarla en internet, consulta [PUBLICAR.md](PUBLICAR.md). Incluye el backend Java y React en un contenedor para Render, y un flujo de GitHub Actions para conectar el frontend de GitHub Pages con ese backend.
 
+Para la feria, abre **Demo para jurados**. Incluye un recorrido de cuatro minutos por detección, explicación, escenarios calculados por Java y asignación humana; una vista para proyectar; comparación de los últimos tres escenarios y un resumen imprimible. El [guion de demostración](DEMO_JURADOS.md) indica qué mostrar y qué explicar en cada momento.
+
 ## Iniciar en Windows
 
 Requisitos: Node.js 22.12 o posterior, JDK 21 o posterior y Maven 3.6.3 o posterior, disponibles en `PATH`. Se verificó con Node 24 y JDK 25.

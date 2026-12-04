@@ -1,5 +1,10 @@
 export type Level =
-  "HIGH" | "MEDIUM" | "LOW" | "MATERIALIZED" | "PENDING" | "EXCLUDED";
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "MATERIALIZED"
+  | "PENDING"
+  | "EXCLUDED";
 export interface User {
   username: string;
   name: string;
@@ -75,6 +80,7 @@ export interface Workspace {
   demo: boolean;
 }
 export type Page =
+  | "demo"
   | "dashboard"
   | "students"
   | "alerts"
@@ -84,7 +90,11 @@ export type Page =
   | "governance";
 
 export type DimensionKey =
-  "academic" | "disengagement" | "economic" | "institutional" | "trajectory";
+  | "academic"
+  | "disengagement"
+  | "economic"
+  | "institutional"
+  | "trajectory";
 export interface SignalReview {
   id: number;
   week: number;

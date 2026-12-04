@@ -21,11 +21,13 @@ import {
   LoaderCircle,
   Leaf,
   Check,
+  Presentation,
 } from "lucide-react";
 import { api, ApiError, resetCsrf, serverAppUrl } from "./api";
 import type { Workspace, Student, Alert, Intervention, Page } from "./types";
 import { Logo, Avatar, Select, Loading, Modal } from "./components";
 import Dashboard from "./Dashboard";
+import DemoStudio from "./DemoStudio";
 import {
   StudentsView,
   AlertsView,
@@ -46,6 +48,7 @@ import type { Mutate } from "./Forms";
 
 const navigation = [
   { id: "dashboard", name: "Vista general", icon: LayoutDashboard },
+  { id: "demo", name: "Demo para jurados", icon: Presentation },
   { id: "students", name: "Estudiantes", icon: Users },
   { id: "alerts", name: "Centro de alertas", icon: BellRing },
   { id: "interventions", name: "Intervenciones", icon: HeartHandshake },
@@ -73,6 +76,7 @@ export default function App() {
   const [toast, setToast] = useState("");
   const [mobile, setMobile] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [presenting, setPresenting] = useState(false);
   const load = useCallback(async () => {
     try {
       const workspace = await api<Workspace>("/workspace");
@@ -118,6 +122,7 @@ export default function App() {
     setPage(value);
     setMobile(false);
     setSearch("");
+    setPresenting(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const mutate: Mutate = async (path, method, body, message) => {
@@ -243,7 +248,9 @@ export default function App() {
     );
   }
   return (
-    <div className="app-shell">
+    <div
+      className={`app-shell ${page === "demo" && presenting ? "is-presenting" : ""}`}
+    >
       <a className="skip-link" href="#main">
         Saltar al contenido
       </a>
@@ -281,7 +288,7 @@ export default function App() {
         <nav aria-label="Navegación principal">
           {navigation.map((n, i) => (
             <div key={n.id}>
-              {i === 5 && <div className="nav-divider" />}
+              {i === 6 && <div className="nav-divider" />}
               <button
                 className={`nav-item ${page === n.id ? "active" : ""}`}
                 onClick={() => navigate(n.id)}
@@ -441,6 +448,41 @@ export default function App() {
             <div className="form-error" role="alert">
               {error}
             </div>
+          )}
+          {page === "dashboard" && (
+            <section className="jury-launch" aria-label="Presentar Continúa">
+              <div>
+                <span>
+                  <Presentation size={25} />
+                </span>
+                <section>
+                  <h2>De la señal a la acción, en cuatro minutos.</h2>
+                  <p>
+                    Un caso. Una explicación visible. Un escenario y una
+                    decisión humana.
+                  </p>
+                </section>
+              </div>
+              <button className="button" onClick={() => navigate("demo")}>
+                <Presentation size={17} />
+                Iniciar demo para jurados
+              </button>
+            </section>
+          )}
+          {page === "demo" && (
+            <DemoStudio
+              data={data}
+              presenting={presenting}
+              onPresent={() => {
+                setPresenting((value) => !value);
+                window.scrollTo({ top: 0 });
+              }}
+              onStudent={(student) => setModal({ type: "student", student })}
+              onAssign={(alert) => setModal({ type: "assign", alert })}
+              onIntervention={(intervention) =>
+                setModal({ type: "intervention", intervention })
+              }
+            />
           )}
           {page === "dashboard" && (
             <Dashboard
@@ -633,7 +675,9 @@ function Login({ onLogin }: { onLogin: () => Promise<void> }) {
       setError(
         authenticated && e instanceof ApiError && e.status === 401
           ? "El navegador no pudo conservar la sesión. Usa «Abrir versión completa» para continuar."
-          : e instanceof Error ? e.message : "No se pudo iniciar sesión.",
+          : e instanceof Error
+            ? e.message
+            : "No se pudo iniciar sesión.",
       );
     } finally {
       setBusy(false);
@@ -762,7 +806,7 @@ function Login({ onLogin }: { onLogin: () => Promise<void> }) {
           </p>
           {serverAppUrl && (
             <p className="login-demo-note">
-              Si no puedes iniciar sesión desde esta página,{' '}
+              Si no puedes iniciar sesión desde esta página,{" "}
               <a href={serverAppUrl}>abre la versión completa</a>.
             </p>
           )}
