@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: continua
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: None
+      - key: FORWARD_HEADERS_STRATEGY
+        value: framework
+      - key: ALLOWED_ORIGINS
+        value: https://miguel-ghost.github.io

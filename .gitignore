@@ -5,6 +5,8 @@ target/
 backend/data/
 *.log
 .env
+.env.*
+!.env.example
 .idea/
 .vscode/
 *.iml

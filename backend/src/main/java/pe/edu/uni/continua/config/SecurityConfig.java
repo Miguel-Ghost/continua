@@ -1,5 +1,8 @@
 package pe.edu.uni.continua.config;
 
+import java.util.Arrays;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -16,6 +19,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
@@ -32,11 +37,31 @@ public class SecurityConfig {
         return new ProviderManager(provider);
     }
     @Bean HttpSessionSecurityContextRepository contextRepository() { return new HttpSessionSecurityContextRepository(); }
-    @Bean SecurityFilterChain filterChain(HttpSecurity http, HttpSessionSecurityContextRepository repository) throws Exception {
+    @Bean UrlBasedCorsConfigurationSource corsConfigurationSource(
+            @Value("${continua.allowed-origins:}") String allowedOrigins) {
+        var configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(Arrays.stream(allowedOrigins.split(","))
+            .map(String::trim).filter(value -> !value.isEmpty()).toList());
+        configuration.setAllowedMethods(List.of("GET", "HEAD", "POST", "PATCH", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("Content-Type", "X-XSRF-TOKEN"));
+        configuration.setAllowCredentials(true);
+        configuration.setMaxAge(3600L);
+        var source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", configuration);
+        return source;
+    }
+    @Bean SecurityFilterChain filterChain(HttpSecurity http, HttpSessionSecurityContextRepository repository,
+            UrlBasedCorsConfigurationSource cors,
+            @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookie,
+            @Value("${server.servlet.session.cookie.same-site:strict}") String sameSite) throws Exception {
+        var csrfRepository = new CookieCsrfTokenRepository();
+        csrfRepository.setCookieCustomizer(cookie -> cookie.httpOnly(true).secure(secureCookie).sameSite(sameSite));
         http.securityContext(c -> c.securityContextRepository(repository))
-            .csrf(c -> c.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+            .cors(c -> c.configurationSource(cors))
+            .csrf(c -> c.csrfTokenRepository(csrfRepository)
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
             .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/csrf", "/api/auth/login", "/api/health").permitAll()
+                .requestMatchers("/", "/index.html", "/assets/**", "/favicon.svg").permitAll()
                 .requestMatchers("/api/**").authenticated().anyRequest().denyAll())
             .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex) -> {
                 res.setStatus(401); res.setContentType("application/problem+json");
@@ -44,7 +69,10 @@ public class SecurityConfig {
             }))
             .logout(l -> l.logoutUrl("/api/auth/logout").deleteCookies("JSESSIONID", "XSRF-TOKEN")
                 .logoutSuccessHandler((req,res,auth) -> res.setStatus(204)))
-            .headers(h -> h.contentSecurityPolicy(c -> c.policyDirectives("default-src 'none'; frame-ancestors 'none'")));
+            .headers(h -> h.contentSecurityPolicy(c -> c.policyDirectives(
+                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                + "img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+                + "object-src 'none'; base-uri 'self'; frame-ancestors 'none'")));
         return http.build();
     }
 }

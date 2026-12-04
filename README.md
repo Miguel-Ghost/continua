@@ -4,6 +4,8 @@ Plataforma de alerta temprana y acompañamiento universitario basada en el artí
 
 La aplicación implementa el circuito de seguimiento y atención. El motor IDRA es una **demostración determinista sin entrenamiento**. No se adjuntó el modelo, su preprocesamiento ni un conjunto de referencia para SHAP; esta implementación no reproduce las métricas de la investigación ni calcula valores SHAP. Los 168 estudiantes iniciales, sus correos, cortes y casos son ficticios.
 
+Para publicarla en internet, consulta [PUBLICAR.md](PUBLICAR.md). Incluye el backend Java y React en un contenedor para Render, y un flujo de GitHub Actions para conectar el frontend de GitHub Pages con ese backend.
+
 ## Iniciar en Windows
 
 Requisitos: Node.js 22.12 o posterior, JDK 21 o posterior y Maven 3.6.3 o posterior, disponibles en `PATH`. Se verificó con Node 24 y JDK 25.
@@ -111,7 +113,7 @@ backend/src/main/resources/db/migration/
 backend/src/test/    Pruebas de reglas, seguridad y operaciones
 ```
 
-No se utilizan credenciales en almacenamiento local del navegador. No se desactiva CSRF ni se habilita CORS global. La base impone claves foráneas, valores admitidos y unicidad. Flyway versiona el esquema. Los componentes usan formularios nativos, etiquetas, diálogos con foco contenido, navegación por teclado, avisos accesibles y adaptación móvil.
+No se utilizan credenciales en almacenamiento local del navegador. CSRF permanece activo. CORS está limitado a los orígenes exactos configurados en `ALLOWED_ORIGINS`; por defecto no admite otros sitios. La base impone claves foráneas, valores admitidos y unicidad. Flyway versiona el esquema. Los componentes usan formularios nativos, etiquetas, diálogos con foco contenido, navegación por teclado, avisos accesibles y adaptación móvil.
 
 ## API
 

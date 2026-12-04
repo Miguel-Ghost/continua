@@ -15,6 +15,7 @@ spring:
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
   port: ${PORT:8080}
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
   error:
     include-message: never
     include-stacktrace: never
@@ -23,7 +24,8 @@ server:
       timeout: 30m
       cookie:
         http-only: true
-        same-site: strict
+        same-site: ${COOKIE_SAME_SITE:strict}
         secure: ${COOKIE_SECURE:false}
 continua:
   demo-password: ${DEMO_PASSWORD:Continua2026!}
+  allowed-origins: ${ALLOWED_ORIGINS:}

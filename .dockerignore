@@ -1,0 +1,11 @@
+.git
+.work
+output
+tmp
+**/node_modules
+**/dist
+**/target
+**/data
+**/.env*
+**/*.log
+**/*.tsbuildinfo

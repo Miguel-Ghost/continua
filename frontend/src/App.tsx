@@ -22,7 +22,7 @@ import {
   Leaf,
   Check,
 } from "lucide-react";
-import { api, ApiError, resetCsrf } from "./api";
+import { api, ApiError, resetCsrf, serverAppUrl } from "./api";
 import type { Workspace, Student, Alert, Intervention, Page } from "./types";
 import { Logo, Avatar, Select, Loading, Modal } from "./components";
 import Dashboard from "./Dashboard";
@@ -183,9 +183,11 @@ export default function App() {
         >
           Volver a intentar
         </button>
-        <small>
-          Backend: http://127.0.0.1:8080 · Frontend: http://127.0.0.1:5173
-        </small>
+        {serverAppUrl && (
+          <a className="button button-secondary" href={serverAppUrl}>
+            Abrir versión completa
+          </a>
+        )}
       </div>
     );
   const students = data.students.filter(
@@ -617,15 +619,22 @@ function Login({ onLogin }: { onLogin: () => Promise<void> }) {
   async function login(username: string, password: string) {
     setBusy(true);
     setError("");
+    let authenticated = false;
     try {
       resetCsrf();
       await api("/auth/login", {
         method: "POST",
         body: JSON.stringify({ username, password }),
       });
+      authenticated = true;
+      await api("/auth/me");
       await onLogin();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudo iniciar sesión.");
+      setError(
+        authenticated && e instanceof ApiError && e.status === 401
+          ? "El navegador no pudo conservar la sesión. Usa «Abrir versión completa» para continuar."
+          : e instanceof Error ? e.message : "No se pudo iniciar sesión.",
+      );
     } finally {
       setBusy(false);
     }
@@ -751,6 +760,12 @@ function Login({ onLogin }: { onLogin: () => Promise<void> }) {
             <br />
             Sin información personal real ni predicciones validadas.
           </p>
+          {serverAppUrl && (
+            <p className="login-demo-note">
+              Si no puedes iniciar sesión desde esta página,{' '}
+              <a href={serverAppUrl}>abre la versión completa</a>.
+            </p>
+          )}
           <div className="login-safe">
             <LockIcon />
             Acceso protegido · Decisiones con supervisión humana
